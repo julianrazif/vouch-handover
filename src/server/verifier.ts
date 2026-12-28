@@ -203,8 +203,17 @@ export function verifyAndFinalizeHandover(
     }
   }
 
-  // Deduplicate warnings
-  const dedupedWarnings = Array.from(new Set(warnings));
+  // Filter out non-issue meta warnings and deduplicate
+  const dedupedWarnings = Array.from(
+    new Set(
+      warnings.filter(
+        (w) =>
+          !/^no\s+(?:embedded\s+instruction|prompt[- ]?injection)/i.test(
+            w.trim(),
+          ) && !/event\s+ids?\s+are\s+not\s+continuous/i.test(w),
+      ),
+    ),
+  );
 
   return {
     items: verifiedItems,

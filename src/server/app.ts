@@ -66,7 +66,7 @@ export function createApp(options: AppOptions = {}): FastifyInstance {
       baseUrl: process.env.LLM_BASE_URL ?? '',
       apiKey: process.env.LLM_API_KEY ?? '',
       model: process.env.LLM_MODEL ?? 'claude-sonnet-5-5',
-      timeoutMs: Number(process.env.LLM_TIMEOUT_MS ?? 55_000),
+      timeoutMs: Number(process.env.LLM_TIMEOUT_MS ?? 90_000),
     });
 
   const dataDir = options.dataDir ?? resolveDefaultDataDir();
