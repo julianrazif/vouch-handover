@@ -2,6 +2,14 @@
 
 An automated, grounded morning handover service built for the Vouch Full Stack Engineer (Builder) technical assessment. It ingests structured front-desk JSON events and multilingual free-text relief logs, reconciles threads across multiple nights, and serves an action-first morning briefing over `POST /handover` plus a React browser view for morning selection and verbatim source inspection.
 
+## Live Deployment
+
+- **Browser View:** https://vouch-handover-izhr.onrender.com
+- **API Endpoint:** `POST https://vouch-handover-izhr.onrender.com/handover`
+- **Health Check:** `GET https://vouch-handover-izhr.onrender.com/healthz`
+
+> Note: Hosted on Render free tier — the first request after 15 minutes of inactivity may take ~30–45s to wake up.
+
 ## Architecture
 
 3-stage pipeline in a single TypeScript package (`Fastify 5` + `Zod` + `Pino` + `React 19` + `Vite` + `Vitest`):
@@ -40,7 +48,7 @@ Open `http://localhost:3000` for the browser view.
 ### 1. Empty Feed Check (returns `200` with explicit feed warning)
 
 ```bash
-curl -sS -X POST http://localhost:3000/handover \
+curl -sS -X POST https://vouch-handover-izhr.onrender.com/handover \
   -H "Content-Type: application/json" \
   -d '{
     "hotel": { "id": "lumen-sg", "name": "Lumen Boutique Hotel", "timezone": "+08:00" },
@@ -63,7 +71,7 @@ node -e '
     proseText: prose,
     morningDate: "2026-05-30"
   }));
-' | curl -sS -X POST http://localhost:3000/handover \
+' | curl -sS -X POST https://vouch-handover-izhr.onrender.com/handover \
   -H "Content-Type: application/json" \
   --data-binary @- | jq .
 ```

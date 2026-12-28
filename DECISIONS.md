@@ -1,6 +1,7 @@
 # DECISIONS.md — Engineering Decisions & Tradeoffs
 
-- **Session Timebox:** Started `2026-12-28 17:50 WIB` (UTC+07:00) — Completed core build & tests within ~1 hour; deployment and final verification follow right after.
+- **Session Timebox:** Started `2026-12-28 17:50 WIB` (UTC+07:00) — Stopped `2026-12-28 18:15 WIB` (~25 minutes active build, verification, and live Render deployment).
+- **Live URL:** https://vouch-handover-izhr.onrender.com
 - **Stack:** Single-package TypeScript (`Fastify 5`, `Zod`, `Pino`, `React 19`, `Vite`, `Vitest`).
 
 ---
